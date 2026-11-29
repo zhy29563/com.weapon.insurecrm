@@ -41,10 +41,158 @@ dependencies:
   http: ^1.2.2
   sqflite_common_ffi_web: ^1.2.2
 
+# 鸿蒙适配：用 CPF-Flutter 适配版覆盖原生插件，注入 ohos 平台实现。
+# 仅 harmonyos 分支生效；其他平台分支请使用原生 pub.dev 版本。
+dependency_overrides:
+  # sqflite（本地存储核心）
+  sqflite:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_sqflite.git
+      ref: 2.4.2-ohos-1.0.1
+      path: sqflite
+  sqflite_ohos:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_sqflite.git
+      ref: 2.4.2-ohos-1.0.1
+      path: sqflite_ohos
+  # path_provider（数据库/图片目录定位核心）
+  path_provider:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: br_path_provider-v2.1.5_ohos
+      path: packages/path_provider/path_provider
+  path_provider_android:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: br_path_provider-v2.1.5_ohos
+      path: packages/path_provider/path_provider_android
+  path_provider_foundation:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: br_path_provider-v2.1.5_ohos
+      path: packages/path_provider/path_provider_foundation
+  path_provider_linux:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: br_path_provider-v2.1.5_ohos
+      path: packages/path_provider/path_provider_linux
+  path_provider_ohos:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: br_path_provider-v2.1.5_ohos
+      path: packages/path_provider/path_provider_ohos
+  path_provider_platform_interface:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: br_path_provider-v2.1.5_ohos
+      path: packages/path_provider/path_provider_platform_interface
+  path_provider_windows:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: br_path_provider-v2.1.5_ohos
+      path: packages/path_provider/path_provider_windows
+  # shared_preferences（设置存储，全部 8 个联邦包统一到同一适配 tag）
+  shared_preferences:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences
+  shared_preferences_android:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences_android
+  shared_preferences_foundation:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences_foundation
+  shared_preferences_linux:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences_linux
+  shared_preferences_ohos:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences_ohos
+  shared_preferences_platform_interface:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences_platform_interface
+  shared_preferences_web:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences_web
+  shared_preferences_windows:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: shared_preferences-v2.5.4-ohos-1.0.1
+      path: packages/shared_preferences/shared_preferences_windows
+  # permission_handler（权限）
+  permission_handler:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_permission_handler.git
+      ref: 11.3.1-ohos-1.0.0-beta.1
+      path: permission_handler
+  permission_handler_ohos:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_permission_handler.git
+      ref: 11.3.1-ohos-1.0.0-beta.1
+      path: permission_handler_ohos
+  # image_picker（拍照/相册）
+  image_picker:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: image_picker-v1.2.1-ohos-1.0.1
+      path: packages/image_picker/image_picker
+  image_picker_android:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: image_picker-v1.2.1-ohos-1.0.1
+      path: packages/image_picker/image_picker_android
+  image_picker_ohos:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: image_picker-v1.2.1-ohos-1.0.1
+      path: packages/image_picker/image_picker_ohos
+  # url_launcher（拨号/链接）
+  url_launcher:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: url_launcher_v6.3.0-ohos-1.0.1
+      path: packages/url_launcher/url_launcher
+  url_launcher_ohos:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: url_launcher_v6.3.0-ohos-1.0.1
+      path: packages/url_launcher/url_launcher_ohos
+  # camera（拍照；适配版为 0.10.5+5，略低于主分支约束，override 强制对齐）
+  camera:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: camera-v0.10.5_5-ohos-1.0.1
+      path: packages/camera/camera
+  camera_ohos:
+    git:
+      url: https://gitcode.com/CPF-Flutter/flutter_packages.git
+      ref: camera-v0.10.5_5-ohos-1.0.1
+      path: packages/camera/camera_ohos
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+# 鸿蒙构建：sqlite3 native-assets 钩子默认从 GitHub 下载 libsqlite3，
+# 国内网络被墙，经 ghfast 代理下载。
+hooks:
+  user_defines:
+    sqlite3:
+      url_pattern: "https://ghfast.top/https://github.com/simolus3/sqlite3.dart/releases/download/$RELEASE_TAG/$FILENAME"
 
 flutter:
   uses-material-design: true

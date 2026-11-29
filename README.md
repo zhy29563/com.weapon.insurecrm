@@ -21,6 +21,47 @@
 | 通知中心 | 提醒与消息汇总 |
 | 备份/恢复 | ZIP 全量备份（数据库 + 图片目录），支持自动清理旧备份 |
 
+## 🔶 鸿蒙（HarmonyOS / OpenHarmony）适配
+
+> 本分支（`harmonyos`）为鸿蒙适配分支，基于 **Flutter OH 3.50.0+ohos-0.0.1-pre**。
+> 主分支仍使用官方 Flutter，请勿混用两个 SDK。环境搭建完整指南参考 `com.weapon.game24` 仓库 harmonyos 分支 README。
+
+### 现状
+
+- `ohos/` 工程已由 `flutter create --platforms ohos .` 生成
+- `pubspec.yaml` 的 `dependency_overrides` 已将核心插件替换为 CPF-Flutter 鸿蒙适配版：
+  `sqflite`、`path_provider`、`shared_preferences`（全 8 个联邦包）、`permission_handler`、
+  `image_picker`、`url_launcher`、`camera`
+- **hap 构建成功**：`ohos/entry/build/default/outputs/default/entry-default-unsigned.hap`（约 30MB，未签名）
+- **模拟器验证通过**：DevEco 模拟器（HarmonyOS 7.0.0, x86_64）安装运行正常，注册页 UI 渲染完整
+
+### 功能降级说明（无鸿蒙实现，运行时对应功能不可用）
+
+`geolocator` / `amap_flutter_map_plus`（地图定位）、`google_mlkit_text_recognition`（OCR）、
+`speech_to_text` / `record`（语音）、`file_picker` / `share_plus`（文件分享）—— 这些插件无 ohos
+适配版，Dart 编译与主流程不受影响，仅对应功能页面在鸿蒙上不可用。
+
+### 本项目踩坑记录（在 game24 指南之外补充）
+
+| 问题 | 处理 |
+|---|---|
+| pub git 缓存 checkout 半截损坏（文件名过长导致） | `git config --global core.longpaths true` 后删除 `%LOCALAPPDATA%\Pub\Cache\git\flutter_packages-*` 重拉 |
+| pub 目录扫描报 `Directory listing failed ... errno 3` | pub 缓存路径过深撞 260 字符限制，设 `PUB_CACHE=C:\pc` 缩短路径 |
+| sqlite3 native-assets 下载 libsqlite3.a 被墙 | pubspec.yaml 加 `hooks: user_defines: sqlite3: url_pattern:` 经 ghfast.top 代理（已内置） |
+| 模拟器安装报 ABI 不匹配（code 9568347） | 模拟器是 x86_64：`flutter build hap --release --target-platform ohos-x64`；真机用默认 ohos-arm64 |
+| flutter run / Emulator.exe 常用命令 | `Emulator.exe -start Phone001 -instancePath <deployed目录>`；`hdc install xxx.hap`；`hdc shell aa start -a EntryAbility -b com.weapon.insurecrm` |
+| Git Bash 会转义 `/data/...` 设备路径 | hdc 命令用 PowerShell 执行 |
+
+### 构建步骤（环境变量配置见 game24 harmonyos README）
+
+```bash
+flutter pub get
+flutter build hap --release                          # 真机（arm64）
+flutter build hap --release --target-platform ohos-x64   # 模拟器（x64）
+```
+产物位于 `ohos/entry/build/default/outputs/default/`。模拟器接受未签名包；
+`flutter run` 需签名，用 `hdc install <hap>` + `hdc shell aa start -a EntryAbility -b com.weapon.insurecrm` 替代。
+
 ## 目录结构
 
 ```
