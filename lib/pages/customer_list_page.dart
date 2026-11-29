@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/models/customer.dart';
-import 'package:insurance_manager/pages/customer_detail_page.dart';
-import 'package:insurance_manager/pages/customer_map_page.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/models/customer.dart';
+import 'package:insurecrm/pages/customer_detail_page.dart';
+import 'package:insurecrm/pages/customer_map_page.dart';
+import 'package:insurecrm/widgets/app_components.dart';
 
 class CustomerListPage extends StatefulWidget {
   final bool addMode;

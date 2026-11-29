@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:insurance_manager/pages/customer_detail_page.dart';
-import 'package:insurance_manager/pages/customer_list_page.dart';
-import 'package:insurance_manager/pages/product_list_page.dart';
-import 'package:insurance_manager/pages/settings_page.dart';
-import 'package:insurance_manager/pages/product_recommendation_page.dart';
-import 'package:insurance_manager/pages/statistics_dashboard_page.dart';
-import 'package:insurance_manager/pages/calendar_page.dart';
-import 'package:insurance_manager/pages/customer_map_page.dart';
-import 'package:insurance_manager/pages/notification_center_page.dart';
+import 'package:insurecrm/pages/customer_detail_page.dart';
+import 'package:insurecrm/pages/customer_list_page.dart';
+import 'package:insurecrm/pages/product_list_page.dart';
+import 'package:insurecrm/pages/settings_page.dart';
+import 'package:insurecrm/pages/product_recommendation_page.dart';
+import 'package:insurecrm/pages/statistics_dashboard_page.dart';
+import 'package:insurecrm/pages/calendar_page.dart';
+import 'package:insurecrm/pages/customer_map_page.dart';
+import 'package:insurecrm/pages/notification_center_page.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/models/customer.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/models/customer.dart';
+import 'package:insurecrm/widgets/app_components.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});

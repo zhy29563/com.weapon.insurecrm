@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/widgets/app_components.dart';
 
 // 标签管理页面 - 管理客户标签字符串
 class TagManagementPage extends StatefulWidget {

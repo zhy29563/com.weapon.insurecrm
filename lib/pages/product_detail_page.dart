@@ -1,15 +1,15 @@
-import 'package:insurance_manager/widgets/app_components.dart';
-import 'package:insurance_manager/utils/app_logger.dart';
+import 'package:insurecrm/widgets/app_components.dart';
+import 'package:insurecrm/utils/app_logger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/database/database_helper.dart';
-import 'package:insurance_manager/models/product.dart';
-import 'package:insurance_manager/models/customer.dart';
-import 'package:insurance_manager/pages/customer_detail_page.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/database/database_helper.dart';
+import 'package:insurecrm/models/product.dart';
+import 'package:insurecrm/models/customer.dart';
+import 'package:insurecrm/pages/customer_detail_page.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:insurance_manager/utils/image_utils.dart';
+import 'package:insurecrm/utils/image_utils.dart';
 import 'package:path/path.dart' as path;
 import 'dart:io';
 

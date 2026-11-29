@@ -1,17 +1,17 @@
 import 'dart:io' show File;
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:insurance_manager/database/database_helper.dart';
-import 'package:insurance_manager/models/customer.dart';
-import 'package:insurance_manager/models/product.dart';
-import 'package:insurance_manager/models/visit.dart';
-import 'package:insurance_manager/models/colleague.dart';
-import 'package:insurance_manager/models/sale.dart';
-import 'package:insurance_manager/models/user.dart';
+import 'package:insurecrm/database/database_helper.dart';
+import 'package:insurecrm/models/customer.dart';
+import 'package:insurecrm/models/product.dart';
+import 'package:insurecrm/models/visit.dart';
+import 'package:insurecrm/models/colleague.dart';
+import 'package:insurecrm/models/sale.dart';
+import 'package:insurecrm/models/user.dart';
 import 'package:flutter/foundation.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:insurance_manager/services/backup_service.dart';
-import 'package:insurance_manager/utils/app_logger.dart';
+import 'package:insurecrm/services/backup_service.dart';
+import 'package:insurecrm/utils/app_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppState extends ChangeNotifier {

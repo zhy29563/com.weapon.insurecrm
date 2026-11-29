@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/models/colleague.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/models/colleague.dart';
+import 'package:insurecrm/widgets/app_components.dart';
 
 class ColleagueManagementPage extends StatefulWidget {
   const ColleagueManagementPage({super.key});

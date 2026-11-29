@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:insurance_manager/utils/app_logger.dart';
+import 'package:insurecrm/utils/app_logger.dart';
 import 'dart:io';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:image/image.dart' as img;

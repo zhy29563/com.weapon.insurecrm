@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/pages/login_page.dart';
-import 'package:insurance_manager/pages/home_page.dart';
-import 'package:insurance_manager/database/database_helper.dart';
-import 'package:insurance_manager/utils/app_logger.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/pages/login_page.dart';
+import 'package:insurecrm/pages/home_page.dart';
+import 'package:insurecrm/database/database_helper.dart';
+import 'package:insurecrm/utils/app_logger.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

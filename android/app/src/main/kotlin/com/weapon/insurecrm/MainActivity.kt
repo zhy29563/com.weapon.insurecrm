@@ -1,4 +1,4 @@
-package com.example.insurance_manager
+package com.weapon.insurecrm
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -7,7 +7,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    private val CHANNEL = "com.example.insurance_manager/maps_config"
+    private val CHANNEL = "com.weapon.insurecrm/maps_config"
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)

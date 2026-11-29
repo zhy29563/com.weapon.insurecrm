@@ -1,4 +1,4 @@
-import 'package:insurance_manager/utils/app_logger.dart';
+import 'package:insurecrm/utils/app_logger.dart';
 import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
@@ -6,7 +6,7 @@ import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:archive/archive_io.dart';
-import 'package:insurance_manager/database/database_helper.dart';
+import 'package:insurecrm/database/database_helper.dart';
 
 /// 备份服务 - 提供自动定时本地备份、完整备份、数据恢复功能
 class BackupService {
@@ -144,7 +144,7 @@ class BackupService {
         'platform': !kIsWeb ? Platform.operatingSystem : 'web',
         'db_version': DatabaseHelper.databaseVersion,
         'files': [
-          {'name': 'insurance_manager.db', 'type': 'database'},
+          {'name': 'insurecrm.db', 'type': 'database'},
           ...dirsToBackup.map((d) => {'name': d, 'type': 'directory'}),
         ],
       };
@@ -245,11 +245,12 @@ class BackupService {
         }
       }
 
-      // After extraction, rename old database file if present
-      // Only rename if insurance_manager.db does NOT already exist (from the backup)
-      final oldDbFile = File(path.join(docsDir.path, 'insurance_app.db'));
-      final newDbFile = File(path.join(docsDir.path, 'insurance_manager.db'));
-      if (oldDbFile.existsSync() && !newDbFile.existsSync()) {
+      // After extraction, rename legacy database file if present
+      // Only rename if insurecrm.db does NOT already exist (from the backup)
+      final newDbFile = File(path.join(docsDir.path, 'insurecrm.db'));
+      for (final legacyName in ['insurance_app.db', 'insurance_manager.db']) {
+        final oldDbFile = File(path.join(docsDir.path, legacyName));
+        if (!oldDbFile.existsSync() || newDbFile.existsSync()) continue;
         try {
           await oldDbFile.rename(newDbFile.path);
         } catch (e) {
@@ -261,6 +262,7 @@ class BackupService {
             AppLogger.error('Failed to migrate old database: $e2');
           }
         }
+        break;
       }
 
       // Reopen DB after restore

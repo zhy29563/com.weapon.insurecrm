@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/models/user.dart';
-import 'package:insurance_manager/pages/home_page.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/models/user.dart';
+import 'package:insurecrm/pages/home_page.dart';
 
 void main() {
   testWidgets('Full add customer flow from HomePage', (WidgetTester tester) async {

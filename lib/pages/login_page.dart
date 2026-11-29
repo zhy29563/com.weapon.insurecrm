@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/pages/home_page.dart';
-import 'package:insurance_manager/pages/register_page.dart';
-import 'package:insurance_manager/pages/forgot_password_page.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/pages/home_page.dart';
+import 'package:insurecrm/pages/register_page.dart';
+import 'package:insurecrm/pages/forgot_password_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

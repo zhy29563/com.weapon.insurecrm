@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/models/product.dart';
-import 'package:insurance_manager/pages/product_detail_page.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/models/product.dart';
+import 'package:insurecrm/pages/product_detail_page.dart';
+import 'package:insurecrm/widgets/app_components.dart';
 
 class ProductListPage extends StatefulWidget {
   final bool addMode;

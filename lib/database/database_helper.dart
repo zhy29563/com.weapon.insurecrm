@@ -1,16 +1,16 @@
-import 'package:insurance_manager/utils/app_logger.dart';
+import 'package:insurecrm/utils/app_logger.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart' show databaseFactoryFfiWeb;
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:crypto/crypto.dart';
 import 'dart:convert';
 
 class DatabaseHelper {
-  static final _databaseFileName = "insurance_manager.db"; // 数据库文件名
-  static final _legacyDatabaseFileName = "insurance_app.db"; // 旧版数据库文件名（用于迁移）
+  static final _databaseFileName = "insurecrm.db"; // 数据库文件名
   static final _databaseVersion = 12;
   static int get databaseVersion => _databaseVersion;
 
@@ -32,8 +32,13 @@ class DatabaseHelper {
 
   // Initialize database for all platforms
   static void initializeDatabase() {
-    // Web platform: no initialization needed
-    if (kIsWeb) return;
+    // Web platform: SQLite WASM (sqflite_common_ffi_web)，无本地文件系统
+    if (kIsWeb) {
+      // 默认 shared-worker 模式：SQLite 运行在 sqflite_sw.js worker 中，
+      // 数据经 IndexedDB 持久化（sqflite_databases），支持多标签页共享
+      databaseFactory = databaseFactoryFfiWeb;
+      return;
+    }
     // For Linux, Windows, and macOS platforms
     if (Platform.isLinux || Platform.isWindows || Platform.isMacOS) {
       // Initialize FFI for desktop platforms
@@ -67,37 +72,43 @@ class DatabaseHelper {
 
   // this opens the database (and creates it if it doesn't exist)
   Future<Database> _initDatabase() async {
-    // For web platform, use in-memory database
+    // For web platform: shared-worker 模式下 SQLite 运行在 sqflite_sw.js worker 中，
+    // 数据库文件经 IndexedDB（sqflite_databases）持久化，支持多标签页共享。
+    // 注意：必须用文件路径而非 ':memory:'，否则数据刷新即丢。
     if (kIsWeb) {
-      return await openDatabase(
-        ':memory:',
+      final db = await openDatabase(
+        '/insurecrm.db',
         version: _databaseVersion,
         onCreate: _createDatabaseTables,
         onUpgrade: _upgradeDatabaseSchema,
       );
+      AppLogger.info('Web database opened (SQLite WASM, IndexedDB-backed)');
+      return db;
     } else {
       // For mobile platforms
       Directory documentsDirectory = await getApplicationDocumentsDirectory();
       String newPath = join(documentsDirectory.path, _databaseFileName);
-      String oldPath = join(documentsDirectory.path, _legacyDatabaseFileName);
 
-      // Migrate old database file if it exists and new one doesn't
-      final oldFile = File(oldPath);
+      // Migrate legacy database files (oldest name first) if any exists and new one doesn't
+      const legacyNames = ['insurance_app.db', 'insurance_manager.db'];
       final newFile = File(newPath);
-      if (oldFile.existsSync() && !newFile.existsSync()) {
+      for (final legacyName in legacyNames) {
+        final oldFile = File(join(documentsDirectory.path, legacyName));
+        if (!oldFile.existsSync() || newFile.existsSync()) continue;
         try {
           await oldFile.rename(newPath);
-          AppLogger.info('Migrated database: $_legacyDatabaseFileName -> $_databaseFileName');
+          AppLogger.info('Migrated database: $legacyName -> $_databaseFileName');
         } catch (e) {
           // rename may fail across filesystems, fall back to copy + delete
           try {
             await oldFile.copy(newPath);
             await oldFile.delete();
-            AppLogger.info('Migrated database (copy+delete): $_legacyDatabaseFileName -> $_databaseFileName');
+            AppLogger.info('Migrated database (copy+delete): $legacyName -> $_databaseFileName');
           } catch (migrationFallbackError) {
             AppLogger.error('Failed to migrate database: $migrationFallbackError');
           }
         }
+        break;
       }
 
       return await openDatabase(
@@ -1768,7 +1779,7 @@ class DatabaseHelper {
         RegExp(r'[\\/:*?"<>|]'),
         '_',
       );
-      String exportPath = join(exportDir.path, 'insurance_manager_$timestamp.db');
+      String exportPath = join(exportDir.path, 'insurecrm_$timestamp.db');
       File exportFile = File(exportPath);
 
       // Copy database file to export location

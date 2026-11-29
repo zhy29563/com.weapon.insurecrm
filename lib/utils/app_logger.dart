@@ -35,8 +35,9 @@ class AppLogger {
     // Always log to developer.log
     developer.log(fullMessage, name: tag, level: level.value, error: error, stackTrace: stackTrace);
 
-    // In debug mode, also print to console for visibility
-    if (kDebugMode) {
+    // In debug mode, also print to console for visibility.
+    // On web, developer.log is a no-op in release builds, so also print there.
+    if (kDebugMode || kIsWeb) {
       // ignore: avoid_print
       print(fullMessage);
     }

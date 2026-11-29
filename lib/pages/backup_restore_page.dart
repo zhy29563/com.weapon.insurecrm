@@ -1,11 +1,11 @@
-import 'package:insurance_manager/utils/app_logger.dart';
+import 'package:insurecrm/utils/app_logger.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:insurance_manager/services/backup_service.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
+import 'package:insurecrm/services/backup_service.dart';
+import 'package:insurecrm/widgets/app_components.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
+import 'package:insurecrm/providers/app_state.dart';
 
 class BackupRestorePage extends StatefulWidget {
   const BackupRestorePage({super.key});

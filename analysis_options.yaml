@@ -7,6 +7,20 @@
 
 # The following line activates a set of recommended lints for Flutter apps,
 # packages, and plugins designed to encourage good coding practices.
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - linux/**
+    - windows/**
+    - macos/**
+  errors:
+    # Flutter 3.50 前瞻性弃用 material.dart/cupertino.dart，
+    # 替代包 material_ui/cupertino_ui 尚未随 SDK 发布，暂无法迁移
+    deprecated_member_use: ignore
+
 include: package:flutter_lints/flutter.yaml
 
 linter:

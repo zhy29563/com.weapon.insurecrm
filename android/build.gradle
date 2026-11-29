@@ -1,0 +1,56 @@
+buildscript {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        google()
+        mavenCentral()
+    }
+}
+
+def flutterSdkPath = {
+    def properties = new Properties()
+    file("local.properties").withInputStream { properties.load(it) }
+    properties.getProperty("flutter.sdk")
+}()
+
+allprojects {
+    repositories {
+        maven { url "$flutterSdkPath/packages/flutter_tools/gradle/maven" }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://storage.googleapis.com/download.flutter.io' }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+// 为缺少 namespace 的旧版插件自动设置 namespace，并统一 compileSdk
+def configureAndroidCompat(project) {
+    if (project.hasProperty('android')) {
+        def androidExt = project.android
+        if (androidExt.namespace == null) {
+            androidExt.namespace = project.group.toString()
+        }
+        androidExt.compileSdkVersion 36
+    }
+}
+
+subprojects {
+    if (project.name != 'app') {
+        project.evaluationDependsOn(':app')
+    }
+    if (project.state.executed) {
+        configureAndroidCompat(project)
+    } else {
+        project.afterEvaluate { configureAndroidCompat(it) }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

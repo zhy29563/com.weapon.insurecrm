@@ -1,4 +1,4 @@
-name: insurance_manager
+name: insurecrm
 description: "保险经纪人助手 - 客户管理、产品推荐、拜访记录、销售统计、数据备份恢复于一体的保险业务管理工具"
 publish_to: 'none'
 
@@ -39,6 +39,7 @@ dependencies:
   google_mlkit_text_recognition: ^0.15.1
   record: ^6.2.0
   http: ^1.2.2
+  sqflite_common_ffi_web: ^1.2.2
 
 dev_dependencies:
   flutter_test:

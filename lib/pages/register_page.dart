@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
+import 'package:insurecrm/providers/app_state.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});

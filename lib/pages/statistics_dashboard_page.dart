@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/widgets/app_components.dart';
 import 'package:fl_chart/fl_chart.dart';
 
 class StatisticsDashboardPage extends StatefulWidget {

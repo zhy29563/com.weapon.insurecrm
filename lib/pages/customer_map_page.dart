@@ -6,11 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:amap_flutter_map_plus/amap_flutter_map_plus.dart';
 import 'package:amap_flutter_base_plus/amap_flutter_base_plus.dart';
-import 'package:insurance_manager/providers/app_state.dart';
-import 'package:insurance_manager/models/customer.dart';
-import 'package:insurance_manager/widgets/app_components.dart';
-import 'package:insurance_manager/pages/customer_detail_page.dart';
-import 'package:insurance_manager/pages/settings_page.dart';
+import 'package:insurecrm/providers/app_state.dart';
+import 'package:insurecrm/models/customer.dart';
+import 'package:insurecrm/widgets/app_components.dart';
+import 'package:insurecrm/pages/customer_detail_page.dart';
+import 'package:insurecrm/pages/settings_page.dart';
 import 'package:geolocator/geolocator.dart';
 
 /// State machine for the Nearby tab to avoid FutureBuilder issues
